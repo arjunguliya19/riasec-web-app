@@ -1,6 +1,6 @@
 // App.js
 import React, { useState, useEffect } from 'react';
-import { Header, Footer } from './SiteFrame';
+import { Header, Footer, site } from './SiteFrame';
 import heroImage from './assets/hero.jpg';
 import './App.css';
 
@@ -525,7 +525,13 @@ const Question = ({ index, onAnswer }) => (
 );
 
 
-const Results = ({ scores }) => {
+const emailStatus = {
+  sending: 'Emailing your results to',
+  sent: 'We have emailed these results to',
+  failed: 'Sorry, we could not email these results. Please save or print this page. We tried to send them to',
+};
+
+const Results = ({ scores, email, delivery }) => {
   const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   const top = ranked.slice(0, 2).map(([category]) => category);
 
@@ -535,6 +541,7 @@ const Results = ({ scores }) => {
         <div className="head">
           <h1>Your career test results</h1>
           <p className="lead">Your top categories: {top.map((category) => categoryFullNames[category]).join(" and ")}</p>
+          <p role="status">{emailStatus[delivery]} {email}.</p>
         </div>
         <div className="two">
           {top.map((category) => (
@@ -601,6 +608,8 @@ const Results = ({ scores }) => {
 const App = () => {
   const [currentQuestion, setCurrentQuestion] = useState(-1); // -1 is the introduction
   const [scores, setScores] = useState({ R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 });
+  const [student, setStudent] = useState({});
+  const [delivery, setDelivery] = useState('sending');
   const started = currentQuestion >= 0;
   const completed = currentQuestion === questions.length;
 
@@ -610,13 +619,23 @@ const App = () => {
 
   const handleStart = (e) => {
     e.preventDefault();
+    const form = new FormData(e.target);
+    setStudent({ name: form.get('name'), email: form.get('email') });
     setCurrentQuestion(0);
+  };
+
+  const emailResults = async (finalScores) => {
+    const body = new URLSearchParams({ ...student, ...finalScores });
+    const ok = await fetch(`${site}/api/career-result`, { method: 'POST', body }).then((r) => r.ok, () => false);
+    setDelivery(ok ? 'sent' : 'failed');
   };
 
   const handleAnswer = (score) => {
     const { category } = questions[currentQuestion];
-    setScores((previous) => ({ ...previous, [category]: previous[category] + score }));
+    const updated = { ...scores, [category]: scores[category] + score };
+    setScores(updated);
     setCurrentQuestion(currentQuestion + 1);
+    if (currentQuestion === questions.length - 1) emailResults(updated);
   };
 
   return (
@@ -625,7 +644,7 @@ const App = () => {
       <main>
         {!started && <Introduction onStart={handleStart} />}
         {started && !completed && <Question index={currentQuestion} onAnswer={handleAnswer} />}
-        {completed && <Results scores={scores} />}
+        {completed && <Results scores={scores} email={student.email} delivery={delivery} />}
       </main>
       <Footer />
     </>

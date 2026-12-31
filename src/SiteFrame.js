@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import logo from './assets/logo-mark.png';
 
 // Change this to https://www.cybersharp.in once the new website is live on that address
-const site = 'https://cybersharp-website.pages.dev';
+export const site = 'https://cybersharp-website.pages.dev';
 
 const nav = [['/schools/', 'For schools'], ['/enterprises/', 'For enterprises'], ['/programs/', 'Programs'], ['/about/', 'About'], ['/media/', 'Media']];
 
