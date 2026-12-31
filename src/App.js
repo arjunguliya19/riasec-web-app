@@ -497,7 +497,7 @@ const Introduction = ({ onStart }) => (
         <div>
           <h2>Your details</h2>
           <p>Please provide your information to start the test.</p>
-          <p>Since we will be emailing you the results of the test, please ensure your contact details are filled correctly.</p>
+          <p>Since we will be emailing you the results of the test, please ensure your contact details are filled correctly. Cybersharp also receives a copy of your details and results.</p>
           <p><a href={`${site}/privacy/#career-test`}>How we use your details</a></p>
         </div>
         <form onSubmit={onStart}>
@@ -621,7 +621,7 @@ const App = () => {
   const handleStart = (e) => {
     e.preventDefault();
     const form = new FormData(e.target);
-    setStudent({ name: form.get('name'), email: form.get('email') });
+    setStudent({ name: form.get('name'), email: form.get('email'), mobile: form.get('mobile') });
     setCurrentQuestion(0);
   };
 
