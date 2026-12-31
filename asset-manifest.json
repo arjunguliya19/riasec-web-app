@@ -1,13 +1,28 @@
 {
   "files": {
-    "main.css": "/static/css/main.7fda65fa.css",
-    "main.js": "/static/js/main.1aee622d.js",
+    "main.css": "/static/css/main.7fb3016d.css",
+    "main.js": "/static/js/main.9de03a63.js",
+    "static/media/hero.jpg": "/static/media/hero.fd32ce3f9350ce58b763.jpg",
+    "static/media/open-sans-math-wght-normal.woff2": "/static/media/open-sans-math-wght-normal.9b706d44272eb83a3ac6.woff2",
+    "static/media/open-sans-cyrillic-ext-wght-normal.woff2": "/static/media/open-sans-cyrillic-ext-wght-normal.08cb0cbe1c7dab12ecf9.woff2",
+    "static/media/open-sans-latin-wght-normal.woff2": "/static/media/open-sans-latin-wght-normal.70c0e311f2a1c0efb988.woff2",
+    "static/media/open-sans-latin-ext-wght-normal.woff2": "/static/media/open-sans-latin-ext-wght-normal.27bb8f4ac9c096f7a2fc.woff2",
+    "static/media/open-sans-symbols-wght-normal.woff2": "/static/media/open-sans-symbols-wght-normal.5acae8d0e947a65f4d1f.woff2",
+    "static/media/open-sans-cyrillic-wght-normal.woff2": "/static/media/open-sans-cyrillic-wght-normal.961e3a6c4c3e39194bad.woff2",
+    "static/media/open-sans-greek-wght-normal.woff2": "/static/media/open-sans-greek-wght-normal.3e2b5b08b4b93793b1e7.woff2",
+    "static/media/open-sans-hebrew-wght-normal.woff2": "/static/media/open-sans-hebrew-wght-normal.0004b9652f4691633981.woff2",
+    "static/media/open-sans-vietnamese-wght-normal.woff2": "/static/media/open-sans-vietnamese-wght-normal.223fa2bf4e82ae3ad330.woff2",
+    "static/media/poppins-latin-600-normal.woff": "/static/media/poppins-latin-600-normal.c0dcdaeaab8caa158cb9.woff",
+    "static/media/poppins-latin-700-normal.woff": "/static/media/poppins-latin-700-normal.cd04c2ad00870c9ceebf.woff",
+    "static/media/poppins-latin-600-normal.woff2": "/static/media/poppins-latin-600-normal.91145014c0350c248ed2.woff2",
+    "static/media/poppins-latin-700-normal.woff2": "/static/media/poppins-latin-700-normal.d86662fe776dae29ea78.woff2",
+    "static/media/open-sans-greek-ext-wght-normal.woff2": "/static/media/open-sans-greek-ext-wght-normal.19b930e610de6580761b.woff2",
     "index.html": "/index.html",
-    "main.7fda65fa.css.map": "/static/css/main.7fda65fa.css.map",
-    "main.1aee622d.js.map": "/static/js/main.1aee622d.js.map"
+    "main.7fb3016d.css.map": "/static/css/main.7fb3016d.css.map",
+    "main.9de03a63.js.map": "/static/js/main.9de03a63.js.map"
   },
   "entrypoints": [
-    "static/css/main.7fda65fa.css",
-    "static/js/main.1aee622d.js"
+    "static/css/main.7fb3016d.css",
+    "static/js/main.9de03a63.js"
   ]
 }
