@@ -4,7 +4,7 @@ import logo from './assets/logo-mark.png';
 // Change this to https://www.cybersharp.in once the new website is live on that address
 export const site = 'https://cybersharp-website.pages.dev';
 
-const nav = [['/schools/', 'For schools'], ['/enterprises/', 'For enterprises'], ['/programs/', 'Programs'], ['/about/', 'About'], ['/media/', 'Media']];
+const nav = [['/schools/', 'For schools'], ['/enterprises/', 'For enterprises'], ['/programs/', 'Programs'], ['/delivery/', 'Delivery'], ['/about/', 'About'], ['/media/', 'Media']];
 
 const columns = [
   ['Programs', [
@@ -12,6 +12,7 @@ const columns = [
     ['/programs/generative-ai/', 'Generative AI and AI Applications'],
     ['/programs/quantum-essentials/', 'Quantum Essentials'],
     ['/programs/employee-cyber-awareness/', 'Cyber Security Awareness for Employees'],
+    ['/delivery/', 'Program delivery'],
   ]],
   ['For schools', [
     ['/schools/', 'Programs for students'],
