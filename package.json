@@ -2,8 +2,10 @@
   "name": "riasec-web-app",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://careerchoice.cybersharp.in", 
+  "homepage": "https://careerchoice.cybersharp.in",
   "dependencies": {
+    "@fontsource-variable/open-sans": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
@@ -12,7 +14,6 @@
     "react-native": "^0.75.3",
     "react-native-web": "^0.19.12",
     "react-scripts": "5.0.1",
-    "recharts": "^2.12.7",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
@@ -49,6 +50,3 @@
     "react-app-rewired": "^2.2.1"
   }
 }
-
-
-

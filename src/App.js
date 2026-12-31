@@ -1,6 +1,7 @@
 // App.js
 import React, { useState, useEffect } from 'react';
-import { BarChart, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Bar } from 'recharts';
+import { Header, Footer } from './SiteFrame';
+import heroImage from './assets/hero.jpg';
 import './App.css';
 
 
@@ -432,271 +433,202 @@ const careerCategories = {
 
 
 
+const personalityDescriptions = {
+  R: "You have a preference for working with objects, machines, and tools. You value practical skills and seeing tangible results from your work.",
+  I: "You enjoy analytical, scientific, and intellectual activities. You like to observe, learn, investigate, analyze, evaluate, or solve problems.",
+  A: "You have a preference for creative, original, and unsystematic activities that allow self-expression. You value aesthetics and innovation.",
+  S: "You enjoy working with people - informing, helping, training, developing, or curing them. You value fostering the personal development of others.",
+  E: "You like working with people, but prefer leading or persuading them. You value personal and organizational goal achievement.",
+  C: "You prefer systematic, ordered activities that involve following procedures, routines, and standards. You value organizational and business achievement."
+};
+
+const answers = ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'];
+const maxScorePerCategory = 40; // 10 questions per category, max score of 4 per question
+
+const getCareersByField = (topCategories) => {
+  const suggested = new Set(topCategories.flatMap((category) => careerSuggestions[category]));
+  return Object.entries(careerCategories)
+    .map(([field, careers]) => [field, careers.filter((career) => suggested.has(career)).sort()])
+    .filter(([, careers]) => careers.length > 0);
+};
+
+
+const Introduction = ({ onStart }) => (
+  <>
+    <section className="hero">
+      <div>
+        <h1>Career Identifier Test</h1>
+        <p className="lead">
+          This test helps you identify your predominant personality types, which can guide you
+          towards career paths that align with your interests and strengths.
+        </p>
+        <a className="btn" href="#start">Start the test</a>
+      </div>
+      <div className="pic"><img src={heroImage} alt="A student writing in a notebook beside a tablet" /></div>
+    </section>
+
+    <section className="band">
+      <div className="two">
+        <div>
+          <h2>How it helps</h2>
+          <p>It can assist in:</p>
+          <ul className="ticks">
+            <li>Choosing a career</li>
+            <li>Selecting educational programs</li>
+            <li>Understanding your work preferences</li>
+            <li>Identifying potential job satisfaction areas</li>
+          </ul>
+        </div>
+        <div>
+          <h2>How to answer the questions</h2>
+          <ul className="ticks">
+            <li>Read each statement carefully</li>
+            <li>Respond based on your genuine interests, not what you think you should like</li>
+            <li>Choose the option that best represents your level of agreement</li>
+            <li>Don't overthink – your first instinct is often the most accurate</li>
+            <li>Answer all questions for the most accurate results</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section className="band sky" id="start">
+      <div className="two">
+        <div>
+          <h2>Your details</h2>
+          <p>Please provide your information to start the test.</p>
+          <p>Since we will be emailing you the results of the test, please ensure your contact details are filled correctly.</p>
+        </div>
+        <form onSubmit={onStart}>
+          <label>Name<input type="text" name="name" autoComplete="name" required /></label>
+          <label>Email<input type="email" name="email" autoComplete="email" required /></label>
+          <label>Mobile number<input type="tel" name="mobile" autoComplete="tel" required /></label>
+          <button type="submit" className="btn">Start the test</button>
+        </form>
+      </div>
+    </section>
+  </>
+);
+
+
+const Question = ({ index, onAnswer }) => (
+  <section className="band sky quiz">
+    <div>
+      <p className="count">Question {index + 1} of {questions.length}</p>
+      <progress value={index} max={questions.length} aria-label="Test progress" />
+      <h1 aria-live="polite">{questions[index].text}</h1>
+      <div className="answers">
+        {answers.map((label, score) => <button key={label} onClick={() => onAnswer(score)}>{label}</button>)}
+      </div>
+    </div>
+  </section>
+);
+
+
+const Results = ({ scores }) => {
+  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top = ranked.slice(0, 2).map(([category]) => category);
+
+  return (
+    <>
+      <section className="band navy">
+        <div className="head">
+          <h1>Your career test results</h1>
+          <p className="lead">Your top categories: {top.map((category) => categoryFullNames[category]).join(" and ")}</p>
+        </div>
+        <div className="two">
+          {top.map((category) => (
+            <div key={category}><h2>{categoryFullNames[category]}</h2><p>{personalityDescriptions[category]}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="two">
+          <div>
+            <h2>Category scores</h2>
+            <p>
+              These percentages represent your interest level in each category.
+              Higher percentages indicate stronger interest and alignment with those career types.
+              Your top categories suggest career paths that may be most satisfying for you.
+            </p>
+          </div>
+          <ul className="scores">
+            {ranked.map(([category, score]) => {
+              const percentage = `${((score / maxScorePerCategory) * 100).toFixed(1)}%`;
+              return (
+                <li key={category} className={top.includes(category) ? 'top-score' : undefined}>
+                  <span>{categoryFullNames[category]}</span><b>{percentage}</b>
+                  <div><i style={{ width: percentage }} /></div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band sky">
+        <div className="head">
+          <h2>Suggested careers for you in India</h2>
+          <p>Based on your interests, below is the list of diverse careers from which you can choose the one that interests you the most.</p>
+        </div>
+        <div className="careers">
+          {getCareersByField(top).map(([field, careers]) => (
+            <article key={field}>
+              <h3>{field}</h3>
+              <ul>{careers.map((career) => <li key={career}>{career}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        <p className="note">
+          Note: These career suggestions are only indicative and are based on your interests. Consider factors like skills, education, and job market demand when making career decisions.
+        </p>
+      </section>
+
+      <section className="band">
+        <div className="head about">
+          <h2>About the personality types</h2>
+          <p>
+            Research shows that personalities seek out and flourish in career environments they fit and that jobs and career environments are classifiable by the personalities that flourish in them. The personality types are categorised into 6 major categories - Realistic (Doers), Investigative (Thinkers), Artistic (Creators), Social (Helpers), Enterprising (Persuaders), and Conventional (Organizers). The choice of a vocation is an expression of one's personality.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+};
+
+
 const App = () => {
-  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [currentQuestion, setCurrentQuestion] = useState(-1); // -1 is the introduction
   const [scores, setScores] = useState({ R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 });
-  const [testCompleted, setTestCompleted] = useState(false);
-  const [showIntroduction, setShowIntroduction] = useState(true);
-const [showAllCareers, setShowAllCareers] = useState(false);
-  const [userInfo, setUserInfo] = useState({ name: '', email: '', mobile: '' });
+  const started = currentQuestion >= 0;
+  const completed = currentQuestion === questions.length;
 
   useEffect(() => {
-    console.log('State updated:', { showIntroduction, testCompleted });
-  }, [showIntroduction, testCompleted]);
+    if (started) window.scrollTo(0, 0);
+  }, [started, completed]);
 
-  const handleStartTest = (e) => {
+  const handleStart = (e) => {
     e.preventDefault();
-    console.log('Starting the test with user info:', userInfo);
-    setShowIntroduction(false);
     setCurrentQuestion(0);
   };
 
-
-  const handleAnswer = (answer) => {
-    const category = questions[currentQuestion].category;
-    setScores(prevScores => ({
-      ...prevScores,
-      [category]: prevScores[category] + answer
-    }));
-
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-    } else {
-      setTestCompleted(true);
-    }
+  const handleAnswer = (score) => {
+    const { category } = questions[currentQuestion];
+    setScores((previous) => ({ ...previous, [category]: previous[category] + score }));
+    setCurrentQuestion(currentQuestion + 1);
   };
-
-  const calculatePercentages = () => {
-    const maxScorePerCategory = 40; // 10 questions per category, max score of 4 per question
-    const percentages = {};
-    for (const category in scores) {
-      percentages[category] = (scores[category] / maxScorePerCategory) * 100;
-    }
-    return Object.entries(percentages)
-      .sort((a, b) => b[1] - a[1]) // Sort from highest to lowest
-      .reduce((obj, [key, value]) => ({ ...obj, [key]: value }), {});
-  };
-
-  const getDescription = (topCategories) => {
-    const descriptions = {
-      R: "You have a preference for working with objects, machines, and tools. You value practical skills and seeing tangible results from your work.",
-      I: "You enjoy analytical, scientific, and intellectual activities. You like to observe, learn, investigate, analyze, evaluate, or solve problems.",
-      A: "You have a preference for creative, original, and unsystematic activities that allow self-expression. You value aesthetics and innovation.",
-      S: "You enjoy working with people - informing, helping, training, developing, or curing them. You value fostering the personal development of others.",
-      E: "You like working with people, but prefer leading or persuading them. You value personal and organizational goal achievement.",
-      C: "You prefer systematic, ordered activities that involve following procedures, routines, and standards. You value organizational and business achievement."
-    };
-
-    return topCategories.map(([category]) => descriptions[category]).join(" ");
-  };
-
-  const getCareerSuggestions = (topCategories) => {
-    let suggestions = [];
-    topCategories.forEach(([category]) => {
-      suggestions = [...suggestions, ...careerSuggestions[category]];
-    });
-    return [...new Set(suggestions)].sort(); // Remove duplicates
-  };
-
-
-  const categorizeCareerSuggestions = (careers) => {
-    const categorized = {};
-    Object.entries(careerCategories).forEach(([category, careerList]) => {
-      const matchingCareers = careers.filter(career => careerList.includes(career));
-      if (matchingCareers.length > 0) {
-        categorized[category] = matchingCareers;
-      }
-    });
-    return categorized;
-  };
-
-
-  const interpretResults = () => {
-    const sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-    const topThree = sortedScores.slice(0, 2);
-    
-    return {
-      topCategories: topThree.map(([category]) => category),
-      description: getDescription(topThree),
-      careers: getCareerSuggestions(topThree)
-    };
-  };
-
-
-  const renderIntroductionAndForm = () => {
-    return (
-      <div className="content">
-        <h1 className="title">Welcome to the Career Identifier Test by CyberSharp</h1>
-        
-        <h2 className="subtitle">How It Helps</h2> 
-        <p className="text">
-          This test helps you identify your predominant personality types, which can guide you 
-          towards career paths that align with your interests and strengths. It can assist in:
-        </p>
-        <ul className="list">
-          <li>Choosing a career</li>
-          <li>Selecting educational programs</li>
-          <li>Understanding your work preferences</li>
-          <li>Identifying potential job satisfaction areas</li>
-        </ul>
-        
-        <h2 className="subtitle">How to Answer the Questions</h2>
-        <ul className="list">
-          <li>Read each statement carefully</li>
-          <li>Respond based on your genuine interests, not what you think you should like</li>
-          <li>Choose the option that best represents your level of agreement</li>
-          <li>Don't overthink – your first instinct is often the most accurate</li>
-          <li>Answer all questions for the most accurate results</li>
-        </ul>
-
-        <h2 className="subtitle">Please provide your information to start the test:</h2>
-	<p className="text">
-          Since we will be emailing you the results of the test, please ensure your contact details are filled correctly.
-        </p>
-
-        <form onSubmit={handleStartTest} className="form">
-          <input
-            type="text"
-            placeholder="Name"
-            value={userInfo.name}
-            onChange={(e) => setUserInfo({...userInfo, name: e.target.value})}
-            className="input"
-            required
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            value={userInfo.email}
-            onChange={(e) => setUserInfo({...userInfo, email: e.target.value})}
-            className="input"
-            required
-          />
-          <input
-            type="tel"
-            placeholder="Mobile Number"
-            value={userInfo.mobile}
-            onChange={(e) => setUserInfo({...userInfo, mobile: e.target.value})}
-            className="input"
-            required
-          />
-          <button type="submit" className="button start-test">
-            Start the Test
-          </button>
-        </form>
-      </div>
-    );
-  };
-
-
-  const renderQuestion = () => {
-    return (
-      <div className="content">
-        <p className="question-number">Question {currentQuestion + 1} of {questions.length}</p>
-        <p className="question">{questions[currentQuestion].text}</p>
-        <div className="button-container">
-          {['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'].map((label, index) => (
-            <button
-              key={label}
-              onClick={() => handleAnswer(index)}
-              className="answer-button"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  };
-
-
-  const renderResults = () => {
-    const percentages = calculatePercentages();
-    const results = interpretResults();
-    const chartData = Object.entries(percentages).map(([category, value]) => ({
-      name: category,
-      fullName: categoryFullNames[category],
-      value: parseFloat(value.toFixed(1))
-    }));
-
- const categorizedCareers = categorizeCareerSuggestions(results.careers);
-
-    return (
-      <div className="content">
-        <h1 className="heading">Your Career Identifier Test Results Interpretation</h1>
-        <p className="explanation">
-          Let's now understand your predominant personality types, and the career paths that align with your interests and strengths. Research shows that personalities seek out and flourish in career environments they fit and that jobs and career environments are classifiable by the personalities that flourish in them. The personality types are categoried into 6 major categories - Realistic (Doers), Investigative (Thinkers), Artistic (Creators), Social (Helpers), Enterprising (Persuaders), and Conventional (Organizers). The choice of a vocation is an expression of one's personality.
-        </p>
-
-        <h2 className="subheading">Category Scores:</h2>
-
-        <div className="chart-container">
-          <ResponsiveContainer>
-            <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis domain={[0, 100]} tickCount={6} tickFormatter={(value) => `${value}%`} />
-              <Tooltip 
-                 formatter={(value, name, props) => [`${value.toFixed(1)}%`, props.payload.fullName]}              />
-              <Legend />
-              <Bar 
-                dataKey="value" 
-                fill="#956A64" 
-                label={{
-                  position: 'top',
-                  formatter: (value) => `${value.toFixed(1)}%`,
-                  fill: '#666',
-                  fontSize: 12
-                }}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-
-        {Object.entries(percentages).map(([category, percentage]) => (
-          <p key={category} className="score-text">
-            {categoryFullNames[category]}: {percentage.toFixed(1)}%
-          </p>
-        ))}
-
-        <p className="explanation">
-          These percentages represent your interest level in each category. 
-          Higher percentages indicate stronger interest and alignment with those career types. 
-          Your top categories suggest career paths that may be most satisfying for you.
-        </p>
-
-        <h3 className="subheading">
-          <span style={{ fontWeight: 'bold' }}>Top Categories:</span>{' '}
-          <span style={{ fontWeight: 'normal' }}>
-            {results.topCategories.slice(0, 2).map(category => categoryFullNames[category]).join(", ")}
-          </span>
-        </h3>
-
-	<h3 className="subheading">What it Means:</h3>
-        <p className="description">{results.description}</p>
-        <h3 className="subheading">Suggested Careers for you in India (in alphabetical order):</h3>
-	<p className="explanation"> Based on your interests, below is the list of diverse careers from which you can choose the one that interests you the most.
-	</p>
-        {Object.entries(categorizedCareers).map(([category, careers]) => (
-          <div key={category} className="career-category">
-            <h4 className="category-title">{category}</h4>
-            <p className="careers">{careers.join(", ")}</p>
-          </div>
-        ))}
-         <p className="disclaimer">
-          Note: These career suggestions are only indicative and are based on your interests. Consider factors like skills, education, and job market demand when making career decisions.
-        </p>
-      </div>
-    );
-  };
-
 
   return (
-    <div className="container">
-      {showIntroduction && renderIntroductionAndForm()}
-      {!showIntroduction && !testCompleted && renderQuestion()}
-      {testCompleted && renderResults()}
-    </div>
+    <>
+      <Header />
+      <main>
+        {!started && <Introduction onStart={handleStart} />}
+        {started && !completed && <Question index={currentQuestion} onAnswer={handleAnswer} />}
+        {completed && <Results scores={scores} />}
+      </main>
+      <Footer />
+    </>
   );
 };
 
