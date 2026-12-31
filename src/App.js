@@ -498,7 +498,7 @@ const Introduction = ({ onStart }) => (
           <h2>Your details</h2>
           <p>Please provide your information to start the test.</p>
           <p>We will email you the results, so please check that your contact details are correct.</p>
-          <p>Cybersharp also receives a copy with your name, email, parent's mobile number and results, and may contact your family about its programs. You can say no at any time by writing to <a href="mailto:vg@cybersharp.in">vg@cybersharp.in</a>.</p>
+          <p>We keep a copy of the results, and contact details. We use to keep a record of the test, to answer questions about the results, and to contact the family about Cybersharp programs. You can say no at any time by writing to <a href="mailto:vg@cybersharp.in">vg@cybersharp.in</a>.</p>
           <p><a href={`${site}/privacy/#career-test`}>How we use your details</a></p>
         </div>
         <form onSubmit={onStart}>
