@@ -503,7 +503,7 @@ const Introduction = ({ onStart }) => (
         <form onSubmit={onStart}>
           <label>Name<input type="text" name="name" autoComplete="name" required /></label>
           <label>Email<input type="email" name="email" autoComplete="email" required /></label>
-          <label>Mobile number<input type="tel" name="mobile" autoComplete="tel" required /></label>
+          <label>Parent's mobile no.<input type="tel" name="mobile" autoComplete="off" required /></label>
           <button type="submit" className="btn">Start the test</button>
         </form>
       </div>
